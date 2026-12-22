@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-22T07:54:08.777Z",
+  "generatedAt": "2026-12-22T08:21:20.797Z",
   "node": "v22.24.0",
   "platform": "linux",
   "arch": "x64",
   "osRelease": "7.0.0-1024-azure",
   "ci": "true",
   "nodeEnv": null,
-  "gitCommit": "b8392f76e5309130930e88109433875abb65d86e",
+  "gitCommit": "4c8cff6d2867c9400b14bc029f1c4458b4fe5a06",
   "gitBranch": "main",
   "deployDomain": null,
   "repo": "TomOfekKafka/2578-revenue-drilldown",
   "actor": "TomOfekKafka",
-  "runId": "51004444595",
+  "runId": "51009067027",
   "ref": "refs/heads/main"
 }
