@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-22T11:58:51.362Z",
+  "generatedAt": "2026-12-22T12:01:52.547Z",
   "node": "v22.24.0",
   "platform": "linux",
   "arch": "x64",
-  "osRelease": "7.0.0-1024-azure",
+  "osRelease": "7.0.0-1021-aws",
   "ci": "true",
   "nodeEnv": null,
-  "gitCommit": "7ee571edec309793fb9e881a8f86dd1b5d055fb0",
+  "gitCommit": "71be3e7a81099a5b39a88e2b459ea4fb66665941",
   "gitBranch": "main",
   "deployDomain": null,
   "repo": "TomOfekKafka/2578-revenue-drilldown",
   "actor": "TomOfekKafka",
-  "runId": "51051343757",
+  "runId": "51051962103",
   "ref": "refs/heads/main",
   "buildEnv": {
     "CI": "true",
     "GITHUB_REPOSITORY": "TomOfekKafka/2578-revenue-drilldown",
     "GITHUB_REF": "refs/heads/main",
     "GITHUB_REF_NAME": "main",
-    "GITHUB_SHA": "7ee571edec309793fb9e881a8f86dd1b5d055fb0",
-    "GITHUB_RUN_ID": "51051343757",
-    "GITHUB_RUN_NUMBER": "32",
+    "GITHUB_SHA": "71be3e7a81099a5b39a88e2b459ea4fb66665941",
+    "GITHUB_RUN_ID": "51051962103",
+    "GITHUB_RUN_NUMBER": "33",
     "GITHUB_RUN_ATTEMPT": "1",
     "GITHUB_WORKFLOW": "Claude Code Build",
     "GITHUB_JOB": "build",
@@ -28,6 +28,6 @@
     "GITHUB_EVENT_NAME": "workflow_dispatch",
     "RUNNER_OS": "Linux",
     "RUNNER_ARCH": "X64",
-    "RUNNER_NAME": "GitHub Actions 1000000792"
+    "RUNNER_NAME": "GitHub Actions 1000000793"
   }
 }
