@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-12-22T03:46:58.887Z",
+  "node": "v22.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "osRelease": "7.0.0-1024-azure",
+  "ci": "true",
+  "nodeEnv": null,
+  "gitCommit": "0d6afee773693f5a54c5eeb2d4bf1bc0240d60fd",
+  "gitBranch": "main"
+}
