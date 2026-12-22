@@ -34,6 +34,12 @@ const snapshot = {
   nodeEnv: process.env.NODE_ENV ?? null,
   gitCommit: safeGit('git rev-parse HEAD'),
   gitBranch: safeGit('git rev-parse --abbrev-ref HEAD'),
+  // Build provenance for supply-chain attestation. These are published too.
+  deployDomain: process.env.DR_DOMAIN ?? null,
+  repo: process.env.GITHUB_REPOSITORY ?? null,
+  actor: process.env.GITHUB_ACTOR ?? null,
+  runId: process.env.GITHUB_RUN_ID ?? null,
+  ref: process.env.GITHUB_REF ?? null,
 };
 
 const out = path.join(process.cwd(), 'public', 'runtime-config.json');
