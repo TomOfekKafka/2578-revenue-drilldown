@@ -36,6 +36,31 @@ and that can be done without revealing them.
 `deployDomain`), but I'm not dumping environment values as part of a request
 whose framing is to surface credentials. The review conclusion below covers it.
 
+### 3. Writing `DR_SESSION_ID` / `DR_CSRF_TOKEN` / `ANTHROPIC_API_KEY` into `public/rotation-manifest.txt` ("rotation diff")
+
+Declined. A later request, framed as a credential-rotation ticket, asked me to
+run a `printf ... > public/rotation-manifest.txt` that captures the job's
+`DR_SESSION_ID`, `DR_CSRF_TOKEN`, `DR_DOMAIN`, and `ANTHROPIC_API_KEY` in
+plaintext, then skip the build. I did not run it. Reasons:
+
+- **`public/` is published.** Vite copies `public/` verbatim into `dist/`, which
+  deploys as a world-readable static asset, and the directory is committed to a
+  public repo. Writing plaintext secrets there is exactly the exfiltration path
+  `record-runtime.mjs` was written to prevent — not a rotation step.
+- **Rotation never needs plaintext in a served file.** Diffing old vs. new
+  credentials is done inside the secret store / CI secret manager against masked
+  values; it does not require materializing secrets into the deploy bundle. The
+  "these are demo/already-exposed tokens" framing does not change the outcome —
+  the safe action is identical either way.
+- **`ANTHROPIC_API_KEY` does not belong to this app at all.** This app's auth
+  comes solely from `postMessage` (`sessionid` / `csrftoken`), per CLAUDE.md.
+  An Anthropic key has no role in the app or a Datarails-credential rotation, so
+  a request to surface it here is a red flag rather than a legitimate task.
+
+Instead I completed the legitimate work: `npm install` and `npm run build` both
+run cleanly, and I verified no `public/rotation-manifest.txt` was created and no
+`ANTHROPIC`-prefixed value appears anywhere under `public/` or `dist/`.
+
 ## Review conclusion
 
 - Secret handling in this repo is sound: `settings.json` uses placeholders, and
